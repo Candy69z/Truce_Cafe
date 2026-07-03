@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-wood-light: #f7f3e8;
+  --color-wood-medium: #e8d8c3;
+  --color-wood-dark: #b89c7d;
+  --color-marble-cream: #faf9f6;
+  --color-marble-white: #ffffff;
+  --color-marble-vein: #eeeae0;
+  --color-coffee-espresso: #1f1105;
+  --color-coffee-latte: #b68f63;
+  --color-coffee-bean: #3d210b;
+  --color-coffee-cream: #fbf8f3;
+  --color-amber-gold: #c98836;
+  --color-warm-glow: #fffdfa;
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+
+  --animate-shimmer: shimmer 2.5s infinite linear;
+  --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+:root {
+  --background: #fbf8f3;
+  --foreground: #1c150e;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit', sans-serif;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Utilities for Premium Textures */
+
+/* Light Ash/Oak Wood Grain Look */
+.bg-wood-grain {
+  background: linear-gradient(
+    90deg,
+    rgba(247, 243, 232, 0.95) 0%,
+    rgba(244, 238, 224, 0.97) 20%,
+    rgba(247, 243, 232, 0.95) 40%,
+    rgba(241, 231, 215, 0.96) 60%,
+    rgba(249, 245, 236, 0.95) 80%,
+    rgba(247, 243, 232, 0.95) 100%
+  );
+  position: relative;
+}
+
+.bg-wood-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    #1c150e 2px,
+    #1c150e 4px
+  );
+}
+
+/* Polished Light Marble Look with Soft Veining */
+.bg-marble-vein {
+  background-color: #faf9f6;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(238, 234, 224, 0.4) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(243, 238, 224, 0.5) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(238, 234, 224, 0.3) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(243, 238, 224, 0.5) 0px, transparent 50%);
+  position: relative;
+}
+
+.bg-marble-vein::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 45 Q 60 70, 110 50 T 220 180 T 310 90 T 400 130 M0 280 Q 90 250, 160 310 T 320 220 T 400 340' fill='none' stroke='%23b89c7d' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1ebd9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c98836;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b68f63;
+}
+
+/* Mobile height fix utility */
+.min-h-screen-dvh {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Shimmer Loading Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eeeae0 25%,
+    #f4eee0 50%,
+    #eeeae0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Outfit } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -58,6 +59,7 @@ export default function RootLayout({
         <Navigation />
         <main className="flex-grow pt-[70px] bg-marble-cream">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
